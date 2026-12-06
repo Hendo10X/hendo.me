@@ -555,3 +555,198 @@ a:hover {
 .scrollbar-hide::-webkit-scrollbar {
   display: none;
 }
+
+/* ------------------------------------------------------------------ */
+/*  hendo '26: the year, wrapped                                      */
+/*  Full-screen takeover. One bright colour per card, everything on   */
+/*  one centre axis, plain scrolling with no entrance animation.      */
+/* ------------------------------------------------------------------ */
+
+/* The accent-blue link that opens it, living in the sidebar */
+.side-nav a.side-wrapped {
+  margin-top: 14px;
+  color: var(--accent);
+  white-space: nowrap;
+}
+.side-nav a.side-wrapped:hover {
+  opacity: 0.72;
+}
+@media (max-width: 720px) {
+  .side-nav a.side-wrapped {
+    margin-top: 0;
+  }
+}
+
+.w26 {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-snap-type: y mandatory;
+  scrollbar-width: none;
+  background: var(--cbg);
+}
+.w26::-webkit-scrollbar {
+  display: none;
+}
+
+/* Progress and close take the active card's text colour */
+.w26-progress {
+  position: fixed;
+  top: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 110;
+  display: flex;
+  gap: 5px;
+  width: min(360px, calc(100vw - 136px));
+}
+.w26-progress span {
+  flex: 1;
+  height: 3px;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--cfg) 25%, transparent);
+}
+.w26-progress span.on {
+  background: var(--cfg);
+}
+.w26-close {
+  position: fixed;
+  top: 8px;
+  right: 14px;
+  z-index: 110;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--cfg) 14%, transparent);
+  color: var(--cfg);
+  text-decoration: none;
+  font-size: 18px;
+  line-height: 1;
+}
+.w26-close:hover {
+  background: color-mix(in srgb, var(--cfg) 24%, transparent);
+}
+
+/* A card: equal padding top and bottom so the middle is the middle */
+.w26-card {
+  position: relative;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 64px 28px;
+  background: var(--cbg);
+  color: var(--cfg);
+  text-align: center;
+}
+.w26-inner {
+  width: 100%;
+  max-width: 620px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.w26-eyebrow {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  margin-bottom: 16px;
+  color: color-mix(in srgb, var(--cfg) 78%, transparent);
+}
+
+/* Explicit colours: the global h1/h2/h3 rule would otherwise win. */
+.w26-huge {
+  font-weight: 620;
+  letter-spacing: -0.045em;
+  text-indent: -0.045em; /* cancels the trailing tracking, so it centres */
+  line-height: 0.9;
+  font-size: clamp(7rem, min(26vw, 32vh), 13rem);
+  color: var(--cfg);
+}
+.w26-head {
+  font-size: clamp(2.5rem, 8vw, 4.5rem);
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+  max-width: 11ch;
+  color: var(--cfg);
+}
+.w26-sub {
+  font-size: clamp(1.0625rem, 2.4vw, 1.3rem);
+  line-height: 1.42;
+  max-width: 32ch;
+  margin-top: 24px;
+  text-wrap: balance;
+  color: color-mix(in srgb, var(--cfg) 90%, transparent);
+}
+
+/* Caveat, in a shade of the card's own colour */
+.w26-scribble {
+  font-family: "Caveat", "Bradley Hand", cursive;
+  font-weight: 600;
+  font-size: clamp(1.6rem, 4.4vw, 2.1rem);
+  line-height: 1.1;
+  letter-spacing: 0;
+  color: var(--cink);
+  transform: rotate(-2deg);
+  margin-top: 30px;
+  text-wrap: balance;
+}
+
+/* The "lost my guard" list */
+.w26-ledger {
+  list-style: none;
+  padding: 0;
+  margin: 24px 0 0;
+  width: 100%;
+  max-width: 400px;
+}
+.w26-ledger li {
+  padding: 10px 0;
+  font-size: clamp(1.0625rem, 2.4vw, 1.25rem);
+  line-height: 1.35;
+  border-top: 1px solid color-mix(in srgb, var(--cfg) 16%, transparent);
+}
+.w26-ledger li:first-child {
+  border-top: 0;
+}
+
+.w26-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 30px;
+}
+.w26-btn {
+  padding: 9px 20px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--cfg) 35%, transparent);
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+  color: var(--cfg);
+}
+.w26-btn.solid {
+  background: var(--cfg);
+  border-color: var(--cfg);
+  color: var(--cbg);
+}
+.w26-btn:hover {
+  opacity: 0.85;
+}
+
+.w26-cue {
+  position: absolute;
+  inset: auto 0 28px;
+  font-size: 14px;
+  line-height: 20px;
+  color: color-mix(in srgb, var(--cfg) 78%, transparent);
+}

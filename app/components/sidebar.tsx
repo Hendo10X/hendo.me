@@ -31,6 +31,12 @@ export default function Sidebar() {
             {l.label}
           </Link>
         ))}
+        <Link
+          href="/hendo-26"
+          className="side-wrapped"
+          aria-current={isActive("/hendo-26") ? "page" : undefined}>
+          hendo &rsquo;26
+        </Link>
       </nav>
 
       <button

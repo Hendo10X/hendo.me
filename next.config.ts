@@ -10,6 +10,7 @@ const nextConfig: NextConfig = {
     "/opengraph-image": ["./app/og/*.ttf"],
     "/works/opengraph-image": ["./app/og/*.ttf"],
     "/posts/opengraph-image": ["./app/og/*.ttf"],
+    "/hendo-26/opengraph-image": ["./app/og/*.ttf"],
   },
 };
 
