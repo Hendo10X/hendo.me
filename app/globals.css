@@ -577,28 +577,34 @@ a:hover {
   }
 }
 
-/* The wrapped is see-through (the page itself holds the colour), so the
-   rest of the site steps out of the way. */
+/* The wrapped is the whole document: the page scrolls and holds the
+   colour, and the rest of the site steps out of the way. */
+.shell:has(.w26) {
+  display: block;
+  max-width: none;
+  padding: 0;
+}
+.main:has(.w26) {
+  max-width: none;
+  padding: 0;
+}
 .shell:has(.w26) > .side,
 .main:has(.w26) > .foot {
   display: none;
 }
-
-.w26 {
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  overflow-y: auto;
-  overscroll-behavior: contain;
+html:has(.w26) {
   scroll-snap-type: y mandatory;
   scrollbar-width: none;
+}
+html:has(.w26)::-webkit-scrollbar {
+  display: none;
+}
+
+.w26 {
   color: var(--cfg);
 }
 .w26 a {
   transition: none; /* colours switch together with the page */
-}
-.w26::-webkit-scrollbar {
-  display: none;
 }
 
 /* Progress and close take the active card's text colour */
@@ -608,6 +614,7 @@ a:hover {
   left: 50%;
   transform: translateX(-50%);
   z-index: 110;
+  pointer-events: none;
   display: flex;
   gap: 5px;
   width: min(360px, calc(100vw - 136px));
@@ -644,9 +651,12 @@ a:hover {
 /* A card: equal padding top and bottom so the middle is the middle */
 .w26-card {
   position: relative;
-  scroll-snap-align: start;
+  /* svh + centre snapping: stays in the middle whether or not the
+     browser's toolbars are showing, without resizing mid-scroll */
+  scroll-snap-align: center;
   scroll-snap-stop: always;
-  min-height: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
   display: flex;
   align-items: center;
   justify-content: center;

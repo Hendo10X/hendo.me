@@ -115,13 +115,11 @@ const cards: ReactNode[] = [
 ];
 
 export default function Wrapped() {
-  const scroller = useRef<HTMLDivElement>(null);
+  const wrap = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
 
   // The active card is whichever one crosses the middle of the screen.
   useEffect(() => {
-    const root = scroller.current;
-    if (!root) return;
     const io = new IntersectionObserver(
       (entries) => {
         for (const e of entries) {
@@ -130,9 +128,11 @@ export default function Wrapped() {
           }
         }
       },
-      { root, rootMargin: "-50% 0px -50% 0px" }
+      { rootMargin: "-50% 0px -50% 0px" }
     );
-    root.querySelectorAll(".w26-card").forEach((c) => io.observe(c));
+    wrap.current
+      ?.querySelectorAll(".w26-card")
+      .forEach((c) => io.observe(c));
     return () => io.disconnect();
   }, []);
 
@@ -151,9 +151,9 @@ export default function Wrapped() {
       const i = target[ev.key];
       if (i === undefined) return;
       ev.preventDefault();
-      scroller.current
+      wrap.current
         ?.querySelector(`.w26-card[data-i="${i}"]`)
-        ?.scrollIntoView();
+        ?.scrollIntoView({ block: "center" });
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -162,10 +162,12 @@ export default function Wrapped() {
   const palette = PALETTES[active];
 
   return (
-    <div className="w26" ref={scroller} style={vars(palette)}>
+    <div className="w26" ref={wrap} style={vars(palette)}>
       {/* One colour for the whole page. Mobile browsers tint the status bar
           from theme-color or the html/body background, so all of them follow
-          the active card; the cards themselves are transparent. */}
+          the active card; the cards themselves are transparent. Keep this a
+          normal scrolling document: with a fixed full-screen scroller, in-app
+          browsers (X) hold on to the previous colour. */}
       <meta name="theme-color" content={palette.bg} />
       <style>{`html,body{background:${palette.bg}}`}</style>
 
