@@ -13,8 +13,8 @@ import {
    idea each. Counts cover 2026 only (public repos, posts dated 2026). */
 
 type Palette = {
-  bg: string; // card background
-  fg: string; // text on the card
+  bg: string; // whole page while the card is active
+  fg: string; // text
   ink: string; // handwriting: always a shade or tint of the same hue as bg
 };
 
@@ -159,8 +159,16 @@ export default function Wrapped() {
     return () => window.removeEventListener("keydown", onKey);
   }, [active]);
 
+  const palette = PALETTES[active];
+
   return (
-    <div className="w26" ref={scroller} style={vars(PALETTES[active])}>
+    <div className="w26" ref={scroller} style={vars(palette)}>
+      {/* One colour for the whole page. Mobile browsers tint the status bar
+          from theme-color or the html/body background, so all of them follow
+          the active card; the cards themselves are transparent. */}
+      <meta name="theme-color" content={palette.bg} />
+      <style>{`html,body{background:${palette.bg}}`}</style>
+
       <div className="w26-progress" aria-hidden="true">
         {cards.map((_, i) => (
           <span key={i} className={i <= active ? "on" : undefined} />
@@ -172,11 +180,7 @@ export default function Wrapped() {
       </Link>
 
       {cards.map((card, i) => (
-        <section
-          key={i}
-          className="w26-card"
-          data-i={i}
-          style={vars(PALETTES[i])}>
+        <section key={i} className="w26-card" data-i={i}>
           <div className="w26-inner">{card}</div>
           {i === 0 && <span className="w26-cue">scroll</span>}
         </section>

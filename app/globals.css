@@ -558,7 +558,7 @@ a:hover {
 
 /* ------------------------------------------------------------------ */
 /*  hendo '26: the year, wrapped                                      */
-/*  Full-screen takeover. One bright colour per card, everything on   */
+/*  Full-screen takeover. One bright page colour per card, all on     */
 /*  one centre axis, plain scrolling with no entrance animation.      */
 /* ------------------------------------------------------------------ */
 
@@ -577,6 +577,13 @@ a:hover {
   }
 }
 
+/* The wrapped is see-through (the page itself holds the colour), so the
+   rest of the site steps out of the way. */
+.shell:has(.w26) > .side,
+.main:has(.w26) > .foot {
+  display: none;
+}
+
 .w26 {
   position: fixed;
   inset: 0;
@@ -585,7 +592,10 @@ a:hover {
   overscroll-behavior: contain;
   scroll-snap-type: y mandatory;
   scrollbar-width: none;
-  background: var(--cbg);
+  color: var(--cfg);
+}
+.w26 a {
+  transition: none; /* colours switch together with the page */
 }
 .w26::-webkit-scrollbar {
   display: none;
@@ -594,7 +604,7 @@ a:hover {
 /* Progress and close take the active card's text colour */
 .w26-progress {
   position: fixed;
-  top: 24px;
+  top: calc(24px + env(safe-area-inset-top));
   left: 50%;
   transform: translateX(-50%);
   z-index: 110;
@@ -613,8 +623,8 @@ a:hover {
 }
 .w26-close {
   position: fixed;
-  top: 8px;
-  right: 14px;
+  top: calc(8px + env(safe-area-inset-top));
+  right: calc(14px + env(safe-area-inset-right));
   z-index: 110;
   width: 36px;
   height: 36px;
@@ -636,14 +646,12 @@ a:hover {
   position: relative;
   scroll-snap-align: start;
   scroll-snap-stop: always;
-  min-height: 100vh;
-  min-height: 100dvh;
+  min-height: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 64px 28px;
-  background: var(--cbg);
-  color: var(--cfg);
+  padding: calc(64px + env(safe-area-inset-top)) 28px
+    calc(64px + env(safe-area-inset-bottom));
   text-align: center;
 }
 .w26-inner {
@@ -745,7 +753,7 @@ a:hover {
 
 .w26-cue {
   position: absolute;
-  inset: auto 0 28px;
+  inset: auto 0 calc(28px + env(safe-area-inset-bottom));
   font-size: 14px;
   line-height: 20px;
   color: color-mix(in srgb, var(--cfg) 78%, transparent);

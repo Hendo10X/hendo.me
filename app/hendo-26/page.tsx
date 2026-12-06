@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import Wrapped from "../components/wrapped";
 
 const title = "hendo ’26";
@@ -18,6 +18,9 @@ export const metadata: Metadata = {
   },
   twitter: { card: "summary_large_image", title, description },
 };
+
+// Let the page colour run behind the notch and home indicator.
+export const viewport: Viewport = { viewportFit: "cover" };
 
 export default function Hendo26Page() {
   return <Wrapped />;
