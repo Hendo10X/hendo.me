@@ -41,9 +41,10 @@ export default function Home() {
         </p>
         <p>
           Lately that&apos;s meant building things like{" "}
-          <Link href="/works">Mithril</Link>, <Link href="/works">Skrip</Link>,
-          and <Link href="/works">Airbag</Link>, plus a long tail of
-          smaller tools and experiments.
+          <Link href="/works">Flipghost</Link>,{" "}
+          <Link href="/works">UnitCMS</Link>, and{" "}
+          <Link href="/works">Quist</Link>, plus a long tail of smaller tools
+          and experiments.
         </p>
         <p>
           Outside of building, I read widely: science, technology,
